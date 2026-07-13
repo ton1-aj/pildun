@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Checkout - FIFA World Cup 2026</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a th:href="@{/}" class="nav-logo">
+            <span class="trophy">🏆</span>
+            <span class="brand-name">FIFA World Cup <span class="year">2026</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Beranda</a></li>
+            <li><a th:href="@{/matches}">Pertandingan</a></li>
+            <li><a th:href="@{/matches}" class="btn-buy-nav">Beli Tiket</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+        <p class="page-subtitle">Lengkapi data diri untuk menyelesaikan pembelian tiket</p>
+    </div>
+</section>
+
+<!-- CHECKOUT CONTENT -->
+<section class="section">
+    <div class="container">
+        <div class="checkout-layout">
+
+            <!-- ORDER SUMMARY (SIDEBAR) -->
+            <aside class="order-summary">
+                <h3 class="summary-title">Ringkasan Pesanan</h3>
+
+                <div class="summary-match">
+                    <div class="sum-teams">
+                        <span class="fi flag-sm" th:classappend="'fi-' + ${match.homeTeamFlag}"></span>
+                        <strong th:text="${match.homeTeam}">Brazil</strong>
+                        <span class="sum-vs">vs</span>
+                        <strong th:text="${match.awayTeam}">Argentina</strong>
+                        <span class="fi flag-sm" th:classappend="'fi-' + ${match.awayTeamFlag}"></span>
+                    </div>
+                    <div class="sum-info">
+                        <p th:text="${#temporals.format(match.matchDate, 'dd MMMM yyyy · HH:mm')}">15 Juni 2026</p>
+                        <p th:text="${match.stadium}">MetLife Stadium</p>
+                        <p th:text="${match.city + ', ' + match.country}">New York, USA</p>
+                    </div>
+                </div>
+
+                <div class="summary-category">
+                    <div class="sum-row">
+                        <span>Kategori</span>
+                        <strong th:text="${category.name}">Category 1</strong>
+                    </div>
+                    <div class="sum-row">
+                        <span>Zona</span>
+                        <strong th:text="${category.zone}">Zone A</strong>
+                    </div>
+                    <div class="sum-row">
+                        <span>Harga Satuan</span>
+                        <strong th:text="'$' + ${category.price}">$750</strong>
+                    </div>
+                </div>
+
+                <div class="summary-total" id="summaryTotal">
+                    <span>Total</span>
+                    <strong id="totalDisplay" th:text="'$' + ${category.price}">$750</strong>
+                </div>
+            </aside>
+
+            <!-- CHECKOUT FORM -->
+            <div class="checkout-form-wrap">
+                <form th:action="@{/order/process}" th:object="${order}" method="post" class="checkout-form">
+
+                    <!-- Hidden fields -->
+                    <input type="hidden" th:field="*{matchId}"/>
+                    <input type="hidden" th:field="*{categoryId}"/>
+
+                    <h3 class="form-section-title">Data Diri Pembeli</h3>
+
+                    <div class="form-group">
+                        <label for="fullName">Nama Lengkap <span class="required">*</span></label>
+                        <input type="text" id="fullName" th:field="*{fullName}"
+                               placeholder="Sesuai paspor/KTP"
+                               th:classappend="${#fields.hasErrors('fullName')} ? 'input-error' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('fullName')}"
+                              th:errors="*{fullName}">Error</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" th:field="*{email}"
+                                   placeholder="email@contoh.com"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'input-error' : ''"/>
+                            <span class="field-error" th:if="${#fields.hasErrors('email')}"
+                                  th:errors="*{email}">Error</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Nomor Telepon <span class="required">*</span></label>
+                            <input type="tel" id="phone" th:field="*{phone}"
+                                   placeholder="+62 xxx xxxx xxxx"
+                                   th:classappend="${#fields.hasErrors('phone')} ? 'input-error' : ''"/>
+                            <span class="field-error" th:if="${#fields.hasErrors('phone')}"
+                                  th:errors="*{phone}">Error</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idNumber">Nomor Paspor / KTP <span class="required">*</span></label>
+                        <input type="text" id="idNumber" th:field="*{idNumber}"
+                               placeholder="Nomor identitas resmi"
+                               th:classappend="${#fields.hasErrors('idNumber')} ? 'input-error' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('idNumber')}"
+                              th:errors="*{idNumber}">Error</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Jumlah Tiket <span class="required">*</span></label>
+                        <select id="quantity" th:field="*{quantity}" class="form-select"
+                                th:classappend="${#fields.hasErrors('quantity')} ? 'input-error' : ''"
+                                onchange="updateTotal(this.value)">
+                            <option value="1">1 Tiket</option>
+                            <option value="2">2 Tiket</option>
+                            <option value="3">3 Tiket</option>
+                            <option value="4">4 Tiket</option>
+                            <option value="5">5 Tiket</option>
+                            <option value="6">6 Tiket</option>
+                        </select>
+                        <span class="field-error" th:if="${#fields.hasErrors('quantity')}"
+                              th:errors="*{quantity}">Error</span>
+                    </div>
+
+                    <div class="form-notice">
+                        <span>🔒</span>
+                        <p>Data Anda aman dan hanya digunakan untuk keperluan tiket FIFA World Cup 2026. Tiket akan dikirim ke email terdaftar.</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Konfirmasi Pesanan →
+                    </button>
+
+                    <a th:href="@{/matches/{id}(id=${match.id})}" class="btn btn-outline btn-full" style="margin-top:0.75rem;">
+                        ← Kembali
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-logo">
+            <span class="trophy">🏆</span>
+            <span>FIFA World Cup 2026™</span>
+        </div>
+        <p class="footer-text">© 2026 FIFA. Semua hak dilindungi. Harga dalam USD.</p>
+        <div class="footer-hosts">
+            <span><span class="fi fi-us flag-xs"></span> USA</span>
+            <span><span class="fi fi-ca flag-xs"></span> Canada</span>
+            <span><span class="fi fi-mx flag-xs"></span> Mexico</span>
+        </div>
+    </div>
+</footer>
+
+<script th:inline="javascript">
+    const unitPrice = /*[[${category.price}]]*/ 750;
+    function updateTotal(qty) {
+        const total = unitPrice * parseInt(qty);
+        document.getElementById('totalDisplay').textContent = '$' + total.toLocaleString('en-US');
+    }
+</script>
+
+</body>
+</html>

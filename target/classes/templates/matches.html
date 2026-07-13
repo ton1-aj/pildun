@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Daftar Pertandingan - FIFA World Cup 2026</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a th:href="@{/}" class="nav-logo">
+            <span class="trophy">🏆</span>
+            <span class="brand-name">FIFA World Cup <span class="year">2026</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Beranda</a></li>
+            <li><a th:href="@{/matches}" class="active">Pertandingan</a></li>
+            <li><a th:href="@{/matches}" class="btn-buy-nav">Beli Tiket</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Daftar Pertandingan</h1>
+        <p class="page-subtitle">Pilih pertandingan dan beli tiket resmi FIFA World Cup 2026</p>
+    </div>
+</section>
+
+<!-- STAGE FILTER -->
+<section class="filter-bar">
+    <div class="container filter-inner">
+        <a th:href="@{/matches}" th:classappend="${activeStage == 'all'} ? 'filter-btn active' : 'filter-btn'">Semua</a>
+        <a th:href="@{/matches(stage='Group Stage')}" th:classappend="${activeStage == 'Group Stage'} ? 'filter-btn active' : 'filter-btn'">Babak Grup</a>
+        <a th:href="@{/matches(stage='Round of 16')}" th:classappend="${activeStage == 'Round of 16'} ? 'filter-btn active' : 'filter-btn'">16 Besar</a>
+        <a th:href="@{/matches(stage='Quarter Final')}" th:classappend="${activeStage == 'Quarter Final'} ? 'filter-btn active' : 'filter-btn'">Perempat Final</a>
+        <a th:href="@{/matches(stage='Semi Final')}" th:classappend="${activeStage == 'Semi Final'} ? 'filter-btn active' : 'filter-btn'">Semi Final</a>
+        <a th:href="@{/matches(stage='Final')}" th:classappend="${activeStage == 'Final'} ? 'filter-btn active' : 'filter-btn'">Final</a>
+    </div>
+</section>
+
+<!-- MATCHES LIST -->
+<section class="section">
+    <div class="container">
+        <div class="matches-list" th:if="${!matches.isEmpty()}">
+            <div th:each="match : ${matches}" class="match-list-card">
+                <div class="mlc-stage">
+                    <span class="stage-tag" th:text="${match.stage}">Group Stage</span>
+                    <span class="group-tag" th:if="${match.group != null}" th:text="${match.group}">Group A</span>
+                </div>
+                <div class="mlc-main">
+                    <div class="mlc-teams">
+                        <div class="mlc-team">
+                            <span class="fi flag-md" th:classappend="'fi-' + ${match.homeTeamFlag}"></span>
+                            <span class="mlc-name" th:text="${match.homeTeam}">Brazil</span>
+                        </div>
+                        <div class="mlc-vs">
+                            <span class="vs-text">VS</span>
+                            <span class="mlc-time"
+                                  th:text="${#temporals.format(match.matchDate, 'HH:mm')}">18:00</span>
+                        </div>
+                        <div class="mlc-team mlc-team-right">
+                            <span class="mlc-name" th:text="${match.awayTeam}">Argentina</span>
+                            <span class="fi flag-md" th:classappend="'fi-' + ${match.awayTeamFlag}"></span>
+                        </div>
+                    </div>
+                    <div class="mlc-details">
+                        <span>📅 <span th:text="${#temporals.format(match.matchDate, 'dd MMMM yyyy')}">15 Juni 2026</span></span>
+                        <span>🏟️ <span th:text="${match.stadium}">MetLife Stadium</span></span>
+                        <span>📍 <span th:text="${match.city + ', ' + match.country}">New York, USA</span></span>
+                    </div>
+                </div>
+                <div class="mlc-ticket">
+                    <div class="mlc-price">
+                        Mulai <strong th:text="'$' + ${match.ticketCategories[2].price}">$250</strong>
+                    </div>
+                    <a th:href="@{/matches/{id}(id=${match.id})}" class="btn btn-primary btn-sm">Pilih Tiket</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${matches.isEmpty()}">
+            <div class="empty-icon">🔍</div>
+            <h3>Tidak ada pertandingan ditemukan</h3>
+            <a th:href="@{/matches}" class="btn btn-primary">Lihat Semua</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-logo">
+            <span class="trophy">🏆</span>
+            <span>FIFA World Cup 2026™</span>
+        </div>
+        <p class="footer-text">© 2026 FIFA. Semua hak dilindungi. Harga dalam USD.</p>
+        <div class="footer-hosts">
+            <span><span class="fi fi-us flag-xs"></span> USA</span>
+            <span><span class="fi fi-ca flag-xs"></span> Canada</span>
+            <span><span class="fi fi-mx flag-xs"></span> Mexico</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

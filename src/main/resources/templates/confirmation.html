@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pesanan Dikonfirmasi - FIFA World Cup 2026</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+    <style>
+        .pdf-actions {
+            display: flex; gap: 1rem; justify-content: center;
+            flex-wrap: wrap; margin: 1.5rem 0 1rem;
+        }
+        .btn-pdf {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.85rem 2rem; background: #00A86B; color: #fff;
+            border: 2px solid #00A86B; border-radius: 8px; font-weight: 700;
+            font-size: 0.95rem; cursor: pointer; transition: all 0.22s ease;
+            text-decoration: none;
+        }
+        .btn-pdf:hover {
+            background: #007A4D; border-color: #007A4D;
+            transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,168,107,0.35);
+        }
+        .btn-print {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.85rem 2rem; background: transparent; color: #111827;
+            border: 2px solid #E5E7EB; border-radius: 8px; font-weight: 700;
+            font-size: 0.95rem; cursor: pointer; font-family: 'Roboto', sans-serif;
+            transition: all 0.22s ease;
+        }
+        .btn-print:hover { border-color: #111827; background: #F3F4F6; transform: translateY(-2px); }
+        .btn-outline-dark {
+            background: transparent; color: #111827; border: 2px solid #E5E7EB;
+            padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 700;
+            font-size: 0.95rem; transition: all 0.22s ease;
+        }
+        .btn-outline-dark:hover { border-color: #111827; background: #F3F4F6; }
+        .btn-icon { font-size: 1.1rem; }
+
+        @media print {
+            .navbar, .footer, .pdf-actions, .confirm-actions { display: none !important; }
+            body { background: #fff !important; }
+            .confirmation-section { padding: 0 !important; }
+            .confirmation-card {
+                box-shadow: none !important; border: 1px solid #ddd !important;
+                max-width: 100% !important; padding: 1.5rem !important;
+            }
+            .confirm-order-id { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .confirm-match    { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a th:href="@{/}" class="nav-logo">
+            <span class="trophy">🏆</span>
+            <span class="brand-name">FIFA World Cup <span class="year">2026</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Beranda</a></li>
+            <li><a th:href="@{/matches}">Pertandingan</a></li>
+            <li><a th:href="@{/matches}" class="btn-buy-nav">Beli Tiket</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- CONFIRMATION -->
+<section class="section confirmation-section">
+    <div class="container">
+        <div class="confirmation-card">
+
+            <div class="confirm-icon">✅</div>
+            <h1 class="confirm-title">Pesanan Berhasil!</h1>
+            <p class="confirm-subtitle">Tiket FIFA World Cup 2026 kamu sudah dikonfirmasi</p>
+
+            <!-- ORDER ID -->
+            <div class="confirm-order-id">
+                <span class="oid-label">Kode Pesanan</span>
+                <span class="oid-value" th:text="${order.orderId}">WC2026-XXXXXXXX</span>
+            </div>
+
+            <!-- TICKET DETAILS -->
+            <div class="confirm-details">
+                <h3>Detail Tiket</h3>
+                <div class="confirm-match">
+                    <div class="conf-teams">
+                        <span class="fi flag-md" th:classappend="'fi-' + ${match.homeTeamFlag}"></span>
+                        <strong th:text="${match.homeTeam}">Brazil</strong>
+                        <span class="conf-vs">vs</span>
+                        <strong th:text="${match.awayTeam}">Argentina</strong>
+                        <span class="fi flag-md" th:classappend="'fi-' + ${match.awayTeamFlag}"></span>
+                    </div>
+                </div>
+                <div class="confirm-rows">
+                    <div class="confirm-row">
+                        <span>Tanggal</span>
+                        <strong th:text="${#temporals.format(match.matchDate, 'EEEE, dd MMMM yyyy · HH:mm')}">
+                            Senin, 15 Juni 2026 · 18:00
+                        </strong>
+                    </div>
+                    <div class="confirm-row">
+                        <span>Stadion</span>
+                        <strong th:text="${match.stadium}">MetLife Stadium</strong>
+                    </div>
+                    <div class="confirm-row">
+                        <span>Lokasi</span>
+                        <strong th:text="${match.city + ', ' + match.country}">New York, USA</strong>
+                    </div>
+                    <div class="confirm-row">
+                        <span>Kategori</span>
+                        <strong th:text="${order.categoryName}">Category 1</strong>
+                    </div>
+                    <div class="confirm-row">
+                        <span>Jumlah Tiket</span>
+                        <strong th:text="${order.quantity + ' tiket'}">1 tiket</strong>
+                    </div>
+                    <div class="confirm-row confirm-row-total">
+                        <span>Total Pembayaran</span>
+                        <strong class="confirm-total-price"
+                                th:text="'$' + ${#numbers.formatDecimal(order.totalPrice, 0, 'COMMA', 0, 'POINT')}">
+                            $750
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUYER INFO -->
+            <div class="confirm-buyer">
+                <h3>Data Pembeli</h3>
+                <div class="confirm-rows">
+                    <div class="confirm-row">
+                        <span>Nama</span>
+                        <strong th:text="${order.fullName}">John Doe</strong>
+                    </div>
+                    <div class="confirm-row">
+                        <span>Email</span>
+                        <strong th:text="${order.email}">john@example.com</strong>
+                    </div>
+                    <div class="confirm-row">
+                        <span>Nomor Identitas</span>
+                        <strong th:text="${order.idNumber}">A1234567</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMAIL NOTICE -->
+            <div class="confirm-notice">
+                <span>📧</span>
+                <p>E-tiket dan detail lengkap telah dikirimkan ke <strong th:text="${order.email}">email kamu</strong>. Mohon simpan kode pesanan sebagai referensi.</p>
+            </div>
+
+            <!-- DOWNLOAD / PRINT -->
+            <div class="pdf-actions">
+                <a th:href="@{/order/confirmation/{id}/pdf(id=${order.orderId})}"
+                   class="btn btn-pdf">
+                    <span class="btn-icon">⬇</span> Download Tiket PDF
+                </a>
+                <button onclick="window.print()" class="btn btn-print">
+                    <span class="btn-icon">🖨</span> Cetak Tiket
+                </button>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="confirm-actions">
+                <a th:href="@{/matches}" class="btn btn-primary">Beli Tiket Lainnya</a>
+                <a th:href="@{/}" class="btn btn-outline-dark">Kembali ke Beranda</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-logo">
+            <span class="trophy">🏆</span>
+            <span>FIFA World Cup 2026™</span>
+        </div>
+        <p class="footer-text">© 2026 FIFA. Semua hak dilindungi. Harga dalam USD.</p>
+        <div class="footer-hosts">
+            <span><span class="fi fi-us flag-xs"></span> USA</span>
+            <span><span class="fi fi-ca flag-xs"></span> Canada</span>
+            <span><span class="fi fi-mx flag-xs"></span> Mexico</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

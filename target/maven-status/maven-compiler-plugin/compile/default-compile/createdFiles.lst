@@ -1,0 +1,12 @@
+com\worldcup\tickets\model\OrderEntity.class
+com\worldcup\tickets\service\MatchService.class
+com\worldcup\tickets\model\Match.class
+com\worldcup\tickets\repository\OrderRepository.class
+com\worldcup\tickets\service\OrderService.class
+com\worldcup\tickets\service\PdfService.class
+com\worldcup\tickets\controller\HomeController.class
+com\worldcup\tickets\model\Order.class
+com\worldcup\tickets\WorldCupTicketsApplication.class
+com\worldcup\tickets\controller\MatchController.class
+com\worldcup\tickets\model\TicketCategory.class
+com\worldcup\tickets\controller\OrderController.class

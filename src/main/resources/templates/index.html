@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FIFA World Cup 2026 - Beli Tiket Resmi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a th:href="@{/}" class="nav-logo">
+            <span class="trophy">🏆</span>
+            <span class="brand-name">FIFA World Cup <span class="year">2026</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a th:href="@{/}" class="active">Beranda</a></li>
+            <li><a th:href="@{/matches}">Pertandingan</a></li>
+            <li><a th:href="@{/matches}" class="btn-buy-nav">Beli Tiket</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+        <div class="hero-badge">OFFICIAL TICKET SALES</div>
+        <h1 class="hero-title">FIFA World Cup<br/><span class="hero-year">2026™</span></h1>
+        <p class="hero-subtitle">USA · Canada · Mexico · 11 Juni – 19 Juli 2026</p>
+        <div class="hero-hosts">
+            <span><span class="fi fi-us flag-sm"></span> United States</span>
+            <span><span class="fi fi-ca flag-sm"></span> Canada</span>
+            <span><span class="fi fi-mx flag-sm"></span> Mexico</span>
+        </div>
+        <div class="hero-actions">
+            <a th:href="@{/matches}" class="btn btn-primary">Lihat Semua Pertandingan</a>
+            <a th:href="@{/matches(stage='Final')}" class="btn btn-outline">Final &amp; Semi Final</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-num">48</span>
+                <span class="stat-label">Tim</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">104</span>
+                <span class="stat-label">Pertandingan</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">16</span>
+                <span class="stat-label">Stadion</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num" th:text="${totalMatches}">11</span>
+                <span class="stat-label">Tiket Tersedia</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED MATCHES -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Pertandingan Unggulan</h2>
+            <p class="section-sub">Dapatkan tiket untuk pertandingan paling ditunggu</p>
+        </div>
+        <div class="matches-grid">
+            <div th:each="match : ${featuredMatches}" class="match-card">
+                <div class="match-stage-badge" th:text="${match.stage}">Group Stage</div>
+                <div class="match-teams">
+                    <div class="team">
+                        <span class="team-flag">
+                            <span th:classappend="'fi fi-' + ${match.homeTeamFlag}" class="fi flag-lg"></span>
+                        </span>
+                        <span class="team-name" th:text="${match.homeTeam}">Brazil</span>
+                    </div>
+                    <div class="vs-divider">
+                        <span>VS</span>
+                        <span class="match-date-small"
+                              th:text="${#temporals.format(match.matchDate, 'dd MMM')}">15 Jun</span>
+                    </div>
+                    <div class="team">
+                        <span class="team-flag">
+                            <span th:classappend="'fi fi-' + ${match.awayTeamFlag}" class="fi flag-lg"></span>
+                        </span>
+                        <span class="team-name" th:text="${match.awayTeam}">Argentina</span>
+                    </div>
+                </div>
+                <div class="match-info">
+                    <span>🏟️ <span th:text="${match.stadium}">MetLife Stadium</span></span>
+                    <span>📍 <span th:text="${match.city + ', ' + match.country}">New York</span></span>
+                </div>
+                <div class="match-price">
+                    Mulai dari
+                    <strong th:text="'$' + ${match.ticketCategories[2].price}">$250</strong>
+                </div>
+                <a th:href="@{/matches/{id}(id=${match.id})}" class="btn btn-card">Pilih Tiket →</a>
+            </div>
+        </div>
+        <div class="section-cta">
+            <a th:href="@{/matches}" class="btn btn-primary">Lihat Semua Pertandingan</a>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES INFO -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Kategori Tiket</h2>
+            <p class="section-sub">Pilih pengalaman menonton yang sesuai untukmu</p>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="cat-icon">🏟️</div>
+                <h3>Category 3</h3>
+                <p>Tribun atas, view panoramik stadion</p>
+                <span class="cat-price">Mulai $130</span>
+            </div>
+            <div class="category-card">
+                <div class="cat-icon">⭐</div>
+                <h3>Category 2</h3>
+                <p>Kursi tengah dengan sudut pandang sempurna</p>
+                <span class="cat-price">Mulai $300</span>
+            </div>
+            <div class="category-card cat-featured">
+                <div class="cat-badge">TERLARIS</div>
+                <div class="cat-icon">🔥</div>
+                <h3>Category 1</h3>
+                <p>Kursi premium dekat lapangan, terdekat dengan aksi</p>
+                <span class="cat-price">Mulai $550</span>
+            </div>
+            <div class="category-card cat-vip">
+                <div class="cat-icon">👑</div>
+                <h3>VIP Hospitality</h3>
+                <p>Lounge eksklusif, makan malam, akses khusus pemain</p>
+                <span class="cat-price">Mulai $1,100</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW TO BUY -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Cara Beli Tiket</h2>
+        </div>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-num">01</div>
+                <h3>Pilih Pertandingan</h3>
+                <p>Temukan pertandingan yang ingin kamu saksikan dari daftar lengkap kami</p>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <h3>Pilih Kategori</h3>
+                <p>Pilih kategori tiket yang sesuai dengan budget dan preferensimu</p>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <h3>Isi Data Diri</h3>
+                <p>Lengkapi data pribadi termasuk nama, email, dan nomor identitas</p>
+            </div>
+            <div class="step">
+                <div class="step-num">04</div>
+                <h3>Konfirmasi Pesanan</h3>
+                <p>Terima kode pemesanan dan tiket dikirim ke email terdaftar</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-logo">
+            <span class="trophy">🏆</span>
+            <span>FIFA World Cup 2026™</span>
+        </div>
+        <p class="footer-text">© 2026 FIFA. Semua hak dilindungi. Harga dalam USD.</p>
+        <div class="footer-hosts">
+            <span><span class="fi fi-us flag-xs"></span> USA</span>
+            <span><span class="fi fi-ca flag-xs"></span> Canada</span>
+            <span><span class="fi fi-mx flag-xs"></span> Mexico</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
